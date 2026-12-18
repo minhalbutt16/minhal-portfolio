@@ -1,0 +1,149 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Eye, Image as ImageIcon, Video, Layers } from 'lucide-react';
+import { projects } from '../data/portfolio';
+import ProjectModal from './ProjectModal';
+
+const categories = ['All', 'AI / ML', 'Backend & FinTech'];
+
+export default function Projects() {
+  const [activeCat, setActiveCat] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const filtered =
+    activeCat === 'All'
+      ? projects
+      : projects.filter((p) => p.category === activeCat);
+
+  return (
+    <section id="projects" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-sky-400">
+            Selected Work
+          </p>
+          <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+            Projects &amp; Interactive Case Studies
+          </h2>
+          <p className="mt-1.5 text-sm text-slate-400">
+            Click any project card to inspect screenshots, demo videos, architecture, and stack details.
+          </p>
+        </div>
+
+        <div className="inline-flex rounded-xl border border-slate-800 bg-slate-900/80 p-1">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setActiveCat(cat)}
+              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+                activeCat === cat
+                  ? 'bg-sky-500 text-white shadow'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {filtered.map((project, idx) => {
+          const cover = project.images?.[0]?.src;
+          return (
+            <motion.article
+              key={project.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.45, delay: idx * 0.06 }}
+              onClick={() => setSelectedProject(project)}
+              className="group glass-panel flex cursor-pointer flex-col overflow-hidden rounded-2xl transition hover:-translate-y-1 hover:border-sky-400/50"
+            >
+              {/* Thumbnail Preview */}
+              <div className="relative h-52 w-full overflow-hidden border-b border-slate-800 bg-slate-950">
+                {cover ? (
+                  <img
+                    src={cover}
+                    alt={project.title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-slate-900 via-slate-950 to-sky-950/40 p-6 text-center">
+                    <Layers className="h-8 w-8 text-sky-400/80" />
+                    <span className="font-mono text-xs text-slate-400">
+                      Client Delivery · Architecture Case Study
+                    </span>
+                  </div>
+                )}
+
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80" />
+
+                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-sky-400/30 bg-obsidian/80 px-2.5 py-0.5 font-mono text-[11px] text-sky-300 backdrop-blur"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-2 text-xs text-slate-300">
+                    {project.images?.length > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-obsidian/80 px-2 py-0.5 font-mono text-[11px]">
+                        <ImageIcon className="h-3 w-3 text-sky-400" />
+                        {project.images.length}
+                      </span>
+                    )}
+                    {project.videos?.length > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-md bg-obsidian/80 px-2 py-0.5 font-mono text-[11px]">
+                        <Video className="h-3 w-3 text-emerald-400" />
+                        {project.videos.length}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Card Body */}
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl font-bold text-white group-hover:text-sky-300 transition">
+                  {project.title}
+                </h3>
+                <p className="mt-0.5 text-xs font-medium text-sky-400/90">{project.subtitle}</p>
+                <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.oneLiner}</p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tech.slice(0, 5).map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-slate-800 bg-slate-900/90 px-2 py-1 font-mono text-[11px] text-slate-300"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs">
+                  <span className="text-slate-400">{project.role}</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-sky-400 group-hover:translate-x-0.5 transition">
+                    <Eye className="h-3.5 w-3.5" />
+                    Open Details
+                  </span>
+                </div>
+              </div>
+            </motion.article>
+          );
+        })}
+      </div>
+
+      {selectedProject && (
+        <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      )}
+    </section>
+  );
+}
