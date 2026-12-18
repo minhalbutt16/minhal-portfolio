@@ -20,7 +20,7 @@ export default function About() {
               <img
                 src={profile.photo}
                 alt={profile.name}
-                className="h-20 w-20 rounded-2xl object-cover border border-sky-400/40"
+                className="h-20 w-20 shrink-0 rounded-2xl object-cover object-top border border-sky-400/40"
               />
             ) : (
               <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border border-sky-400/40 bg-gradient-to-br from-sky-500/20 to-emerald-500/20 font-mono text-2xl font-bold text-sky-300">

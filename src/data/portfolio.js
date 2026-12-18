@@ -15,8 +15,8 @@ export const profile = {
   availability: 'Available for Remote AI/ML Roles & Freelance Client Builds',
   email: 'minhalbutt096@gmail.com',
   phone: '03157027099',
-  // Drop your headshot at public/assets/images/profile.jpg and update path below:
-  photo: null,
+  // Profile photo stored in public/assets/images/profile.jpg:
+  photo: '/assets/images/profile.jpg',
   cvUrl: '/assets/Minhal_Butt_CV.pdf',
   cvLabel: 'Download Profile / CV',
   // Optional: paste your Formspree endpoint (e.g., "https://formspree.io/f/xxxxxxx")
