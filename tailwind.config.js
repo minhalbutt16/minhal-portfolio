@@ -5,13 +5,17 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Instrument Serif', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+        hand: ['Caveat', 'cursive'],
       },
       colors: {
-        obsidian: '#060913',
-        slatecard: '#0f1626',
-        neoncyan: '#38bdf8',
-        neonmint: '#34d399',
+        studio: '#0b0a09',
+        studiocard: '#141210',
+        obsidian: '#0b0a09',
+        slatecard: '#141210',
+        amberwarm: '#f59e0b',
+        burgundy: '#6b1d2f',
       },
     },
   },

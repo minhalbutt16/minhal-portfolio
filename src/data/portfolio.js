@@ -1,28 +1,39 @@
 /**
  * Central Portfolio Data Configuration
- * Edit this single file to update links, media, projects, skills, or contact endpoints
+ * Edit this single file to update links, media, projects, skills, problems, or timeline
  * without modifying any React components.
  */
 
 export const profile = {
   name: 'Minhal Butt',
+  firstName: 'Minhal',
   initials: 'MB',
   title: 'AI/ML Engineer & Python Backend Developer',
+  heroHeadlineLead: 'I build the AI/ML & Python systems behind real-world products.',
   tagline:
-    'I build applied AI/ML systems, FastAPI & Flask backends, and 3D/data-driven web applications ready for real users.',
-  bio: `I build and ship applied AI/ML systems backed by Python APIs and clean relational data pipelines. Using FastAPI, Flask, Scikit-Learn, and Gemini Vision AI, I turn trained models and business requirements into usable software—from multimodal emergency triage (TriageIQ 3D) and double-entry financial platforms (Apex Auto Imports) to adaptive learning tools (StudyMate AI) and custom client software.`,
-  location: 'Narowal District, Punjab, Pakistan',
-  availability: 'Available for Remote AI/ML Roles & Freelance Client Builds',
+    'I design and ship applied machine learning pipelines, FastAPI & Flask backends, multimodal Gemini Vision workflows, and double-entry SQL software.',
+  bio: `I build and ship applied AI/ML systems backed by Python APIs and clean relational data pipelines. Using FastAPI, Flask, Scikit-Learn, and Gemini Vision AI, I turn trained models and business requirements into usable software—from multimodal emergency triage (TriageIQ 3D) and double-entry financial platforms (Apex Auto Imports) to live adaptive learning tools (StudyMate AI), AQI data analytics, and custom client software.`,
+  location: 'Narowal, Pakistan',
+  fullLocation: 'Narowal District, Punjab, Pakistan',
+  availability: 'Open to work',
+  availabilityDetail: 'Available for Remote AI/ML Roles & Freelance Client Builds',
   email: 'minhalbutt096@gmail.com',
   phone: '03157027099',
-  // Profile photo stored in public/assets/images/profile.jpg:
   photo: '/assets/images/profile.jpg',
   cvUrl: '/assets/Minhal_Butt_CV.pdf',
-  cvLabel: 'Download Profile / CV',
+  cvLabel: 'Download CV (PDF)',
   // Optional: paste your Formspree endpoint (e.g., "https://formspree.io/f/xxxxxxx")
-  // If left empty, the Contact form automatically opens a pre-filled email draft.
   formspreeEndpoint: '',
 };
+
+export const heroTechDots = [
+  { name: 'Python', color: '#38bdf8' },
+  { name: 'FastAPI', color: '#34d399' },
+  { name: 'Flask', color: '#fbbf24' },
+  { name: 'Scikit-Learn', color: '#fb923c' },
+  { name: 'Gemini AI', color: '#a78bfa' },
+  { name: 'SQL', color: '#60a5fa' },
+];
 
 export const socials = [
   {
@@ -85,7 +96,7 @@ export const services = [
 export const skills = [
   {
     category: 'AI, Machine Learning & Vision',
-    accent: 'cyan',
+    accent: 'amber',
     items: [
       'Scikit-Learn',
       'RandomForest',
@@ -93,26 +104,28 @@ export const skills = [
       'Logistic Regression',
       'PCA & K-Means',
       'Gemini Vision AI',
+      'Anthropic Claude',
       'Computer Vision',
-      'Pandas',
+      'Pandas & NumPy',
     ],
   },
   {
-    category: 'Backend, APIs & Frontend',
+    category: 'Backend, APIs & Apps',
     accent: 'emerald',
     items: [
       'Python',
       'FastAPI',
       'Flask',
+      'Streamlit',
       'REST APIs',
       'Progressive Web Apps (PWA)',
       'Role-Based Access Control (RBAC)',
-      '3D Web UI / Three.js',
+      'Three.js / 3D Web UI',
     ],
   },
   {
     category: 'Databases & Core CS',
-    accent: 'indigo',
+    accent: 'sky',
     items: [
       'SQL',
       'MySQL',
@@ -121,6 +134,7 @@ export const skills = [
       'Double-Entry Ledger Design',
       'Data Structures & Algorithms',
       'Software Design',
+      'Matplotlib & EDA',
     ],
   },
 ];
@@ -149,12 +163,10 @@ export const projects = [
         caption: 'TriageIQ 3D — Live 3D Department Holograms (OPD Care Core, OT Surgical Core, ICU Telemetry Core)',
       },
     ],
-    // Note: Both extracted screen recordings are wired into portfolio.js.
-    // Swap video files between TriageIQ and Apex Auto Imports if the recording timestamps belong to the opposite project.
     videos: [
       {
         src: '/assets/videos/demo-2026-12-16.mp4',
-        title: 'Screen Recording Demo (2026-12-16)',
+        title: 'TriageIQ 3D Walkthrough Demo',
         type: 'local',
       },
     ],
@@ -188,7 +200,7 @@ export const projects = [
     videos: [
       {
         src: '/assets/videos/demo-2026-12-12.mp4',
-        title: 'Screen Recording Demo (2026-12-12)',
+        title: 'Apex Auto Imports Walkthrough Demo',
         type: 'local',
       },
     ],
@@ -291,6 +303,128 @@ export const projects = [
   },
 ];
 
+export const problemsOwned = [
+  {
+    id: 'triage-problem',
+    label: '01 · TriageIQ 3D',
+    tag: 'FASTAPI + RANDOMFOREST + GEMINI VISION',
+    headline: 'Routing emergency cases so hospital teams act faster.',
+    summary:
+      'Unconscious admissions and mixed text/image diagnostics delay emergency department routing. TriageIQ 3D combines auto-QR intake, RandomForest severity prediction, and Gemini Vision AI in one real-time grid.',
+    stats: [
+      { value: '3 Cores', label: 'OPD · OT · ICU Routing' },
+      { value: 'Auto-QR', label: 'Unconscious Patient Intake' },
+    ],
+    stack: ['Python', 'FastAPI', 'RandomForest', 'Gemini Vision AI', 'PWA'],
+    steps: [
+      { title: 'Life-First Intake', detail: 'Instant QR patient lookup & cross-hospital encrypted history sync.' },
+      { title: 'ML Severity Routing', detail: 'Scikit-Learn RandomForest classifies urgency across OPD, OT, and ICU cores.' },
+      { title: 'Multimodal Vision', detail: 'Gemini Vision AI assists Scan Room & Lab workflows with visual context.' },
+      { title: 'Doctor Mobile PWA', detail: 'Live capacity telemetry and mobile alerts keep on-duty staff synchronized.' },
+    ],
+    projectId: 'triageiq-3d',
+  },
+  {
+    id: 'apex-problem',
+    label: '02 · Apex Auto Imports',
+    tag: 'FLASK + SQLITE + DOUBLE-ENTRY FX',
+    headline: 'Balancing multi-currency vehicle ledgers with zero manual math.',
+    summary:
+      'Cross-border auto importers tracking purchases in JPY, USD, and AED against PKR suffer landed-cost errors and unguarded edits in spreadsheets. Apex enforces double-entry SQLite rules on every transaction.',
+    stats: [
+      { value: '3 FX', label: 'JPY · USD · AED → PKR' },
+      { value: '100%', label: 'Balanced Debit = Credit Rules' },
+    ],
+    stack: ['Python', 'Flask', 'SQLite', 'RBAC', '3D Showroom'],
+    steps: [
+      { title: '3D Showroom Entry', detail: 'Cars & bikes workspace linked directly to inventory and purchase vouchers.' },
+      { title: 'FX Landed Costing', detail: 'Automated JPY, USD, and AED conversion into PKR inventory valuation.' },
+      { title: 'Double-Entry Ledger', detail: 'Every purchase, sale, and installment posts balanced Account Ledgers & Trial Balance.' },
+      { title: 'RBAC Guardrails', detail: 'Role-Based Access Control isolates Back Office, Currency Analytics, and Daily Desk.' },
+    ],
+    projectId: 'apex-auto-imports',
+  },
+  {
+    id: 'studymate-problem',
+    label: '03 · StudyMate AI',
+    tag: 'STREAMLIT + PANDAS + GEMINI & CLAUDE',
+    headline: 'Surfacing weak subjects before exam week arrives.',
+    summary:
+      'Students track hours blindly without knowing which chapters actually hurt exam readiness. StudyMate AI pairs live Pomodoro logging with ML score forecasting and a context-aware AI tutor.',
+    stats: [
+      { value: 'Live', label: 'Deployed on Streamlit Cloud' },
+      { value: 'Dual AI', label: 'Gemini & Claude Study Tutor' },
+    ],
+    stack: ['Python', 'Streamlit', 'Pandas', 'Scikit-Learn', 'Gemini AI'],
+    steps: [
+      { title: 'Session & Marks Capture', detail: 'Logs Pomodoro focus sessions, syllabus chapters, and subject test marks.' },
+      { title: 'Readiness Forecasting', detail: 'Compares Predicted vs. Target Marks to flag high-risk subjects early.' },
+      { title: 'Context-Aware Tutoring', detail: 'AI Study Tutor & Voice Assistant reads topic notes and weak areas automatically.' },
+      { title: 'Adaptive Planner', detail: 'Generates daily study schedules and PWA reminders for overdue topics.' },
+    ],
+    projectId: 'studymate-ai',
+  },
+  {
+    id: 'aqi-problem',
+    label: '04 · Urban AQI EDA',
+    tag: 'PANDAS + NUMPY + MATPLOTLIB',
+    headline: 'Turning raw pollution sensor logs into clear risk zones.',
+    summary:
+      'Raw environmental readings mix Residential, Commercial, and Industrial stations without surfacing peak hazards. This automated pipeline audits data quality and quantifies pollution drivers.',
+    stats: [
+      { value: '175.75', label: 'Industrial Mean AQI (vs 88.00)' },
+      { value: 'r = 0.98', label: 'Temp–AQI Pearson Correlation' },
+    ],
+    stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter'],
+    steps: [
+      { title: 'Automated Ingestion', detail: 'Audits shape, dtypes, and missing values across Date, Location, PM2.5, and AQI.' },
+      { title: 'Zone Risk Profiling', detail: 'Filters AQI > 150 exceedances (80% Industrial, 20% Commercial, 0% Residential).' },
+      { title: 'Distribution & Trends', detail: 'Bins PM2.5 readings and charts daily average AQI trajectories.' },
+      { title: 'Correlation Matrix', detail: 'Generates 4×4 heatmap revealing strong inverse Humidity–AQI association (r = -0.990).' },
+    ],
+    projectId: 'aqi-monitoring-analysis',
+  },
+];
+
+export const journeyNodes = [
+  {
+    year: '2024',
+    title: 'Started BS CS&IT — University of Narowal',
+    subtitle: 'Oct 2024 – Jul 2028 · Following ICS (Gujranwala)',
+    detail:
+      'Built strong fundamentals in Data Structures & Algorithms, Database Management Systems (DBMS), Software Design, and Python programming.',
+    x: 10,
+    y: 72,
+  },
+  {
+    year: '2026 · Jun',
+    title: 'Web Developer — fex technology',
+    subtitle: 'Jun 2026 – Sep 2026 · Punjab, Pakistan',
+    detail:
+      'Completed a 4-month Web Developer role building, debugging, and shipping practical web software modules alongside a custom real-client Office Management System.',
+    x: 38,
+    y: 36,
+  },
+  {
+    year: '2026 · Dec',
+    title: 'Technova Expo 2026 & Apex Auto Imports',
+    subtitle: 'Google AI Cert · 2026 Aspire Leaders Program',
+    detail:
+      'Showcased Apex Auto Imports (3D showroom + Flask/SQLite double-entry FX accounting) at Technova Innovation Exhibition 2026.',
+    x: 66,
+    y: 62,
+  },
+  {
+    year: 'Now',
+    title: 'Shipping Applied AI/ML Systems',
+    subtitle: 'StudyMate AI Live · TriageIQ 3D · AQI EDA',
+    detail:
+      'Deploying Streamlit & FastAPI AI applications combining Scikit-Learn, Gemini Vision AI, and Claude—open to remote AI/ML & Python backend roles.',
+    x: 90,
+    y: 26,
+  },
+];
+
 export const experience = [
   {
     role: 'Web Developer',
@@ -337,19 +471,18 @@ export const certificates = [
   {
     title: 'Google AI Professional Certificate',
     issuer: 'Google',
-    year: 'Verified on LinkedIn Profile',
+    year: 'Verified on LinkedIn',
   },
   {
     title: '2026 Aspire Leaders Program',
     issuer: 'Aspire Institute',
-    year: '2026',
+    year: '2026 Cohort',
   },
   {
     title: 'Technova Innovation Exhibition 2026',
     issuer: 'Technova Expo',
-    year: '2026',
+    year: 'Dec 2026',
   },
 ];
 
-// Add verified client or mentor quotes here anytime:
 export const testimonials = [];
