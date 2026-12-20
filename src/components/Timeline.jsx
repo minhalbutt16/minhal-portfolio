@@ -109,7 +109,18 @@ export default function Timeline() {
                 <p className="text-xs font-medium text-emerald-400">
                   {item.organization} · {item.location}
                 </p>
-                <p className="mt-1.5 text-sm text-stone-400">{item.description}</p>
+                {item.bullets ? (
+                  <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-stone-300">
+                    {item.bullets.map((b) => (
+                      <li key={b} className="flex gap-2">
+                        <span className="text-amber-400">•</span>
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1.5 text-sm text-stone-400">{item.description}</p>
+                )}
               </div>
             ))}
           </div>

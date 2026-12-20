@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, Image as ImageIcon, Video, Layers, ExternalLink } from 'lucide-react';
+import { Eye, Image as ImageIcon, Video, Layers, ExternalLink, Github } from 'lucide-react';
 import { projects } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
 
@@ -131,7 +131,20 @@ export default function Projects() {
 
                 <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs">
                   <span className="truncate text-stone-400">{project.role}</span>
-                  <div className="flex shrink-0 items-center gap-3">
+                  <div className="flex shrink-0 items-center gap-2.5">
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-semibold text-stone-200 transition hover:border-amber-400/50 hover:text-amber-300"
+                        title="Open GitHub Repository"
+                      >
+                        <Github className="h-3 w-3" />
+                        Repo
+                      </a>
+                    )}
                     {project.liveUrl && (
                       <a
                         href={project.liveUrl}

@@ -8,11 +8,11 @@ export const profile = {
   name: 'Minhal Butt',
   firstName: 'Minhal',
   initials: 'MB',
-  title: 'AI/ML Engineer & Python Backend Developer',
-  heroHeadlineLead: 'I build the AI/ML & Python systems behind real-world products.',
+  title: 'Software Engineer | AI/ML & Full-Stack Python Developer',
+  heroHeadlineLead: 'I build the AI/ML & Python backend systems behind real-world products.',
   tagline:
-    'I design and ship applied machine learning pipelines, FastAPI & Flask backends, multimodal Gemini Vision workflows, and double-entry SQL software.',
-  bio: `I build and ship applied AI/ML systems backed by Python APIs and clean relational data pipelines. Using FastAPI, Flask, Scikit-Learn, and Gemini Vision AI, I turn trained models and business requirements into usable software—from multimodal emergency triage (TriageIQ 3D) and double-entry financial platforms (Apex Auto Imports) to live adaptive learning tools (StudyMate AI), AQI data analytics, and custom client software.`,
+    'I design and ship applied machine learning pipelines, FastAPI & Flask REST APIs, multimodal Gemini Vision workflows, and double-entry SQL software.',
+  bio: `I build and ship applied AI/ML systems backed by Python APIs and clean relational data pipelines. Using FastAPI, Flask, Scikit-Learn, and Gemini Vision AI, I turn trained models and business requirements into usable software—from multimodal emergency triage (TriageIQ 3D) and double-entry financial platforms (Apex Auto Imports) to live adaptive learning tools (StudyMate AI), AQI analytics, and custom client software.`,
   location: 'Narowal, Pakistan',
   fullLocation: 'Narowal District, Punjab, Pakistan',
   availability: 'Open to work',
@@ -44,8 +44,8 @@ export const socials = [
   },
   {
     name: 'LinkedIn',
-    handle: 'minhal-butt-9235053aa',
-    url: 'https://www.linkedin.com/in/minhal-butt-9235053aa',
+    handle: 'minhal-butt-ml',
+    url: 'https://www.linkedin.com/in/minhal-butt-ml',
     icon: 'linkedin',
   },
   {
@@ -170,8 +170,8 @@ export const projects = [
         type: 'local',
       },
     ],
-    githubUrl: 'https://github.com/minhalbutt16',
-    githubStatus: 'Repo upload in progress (@minhalbutt16)',
+    githubUrl: 'https://github.com/minhalbutt16/TriageIQ-',
+    githubStatus: 'View Source on GitHub',
     liveUrl: '',
   },
   {
@@ -204,8 +204,8 @@ export const projects = [
         type: 'local',
       },
     ],
-    githubUrl: 'https://github.com/minhalbutt16',
-    githubStatus: 'Repo upload in progress (@minhalbutt16)',
+    githubUrl: 'https://github.com/minhalbutt16/3d-showroom-accounting-system-',
+    githubStatus: 'View Source on GitHub',
     liveUrl: '',
   },
   {
@@ -242,13 +242,13 @@ export const projects = [
         type: 'local',
       },
     ],
-    githubUrl: 'https://github.com/minhalbutt16',
-    githubStatus: 'Repo upload in progress (@minhalbutt16)',
+    githubUrl: 'https://github.com/minhalbutt16/Study-Mate-AI',
+    githubStatus: 'View Source on GitHub',
     liveUrl: 'https://study-mate-ai-16.streamlit.app/',
   },
   {
     id: 'aqi-monitoring-analysis',
-    title: 'Urban Air Quality (AQI) Analysis',
+    title: 'AQI Prediction & Urban Air Quality System',
     subtitle: 'Exploratory Data Analysis, Statistical Profiling & Correlation Modeling',
     category: 'AI / ML',
     tags: ['Data Analysis', 'Pandas', 'Matplotlib'],
@@ -278,8 +278,8 @@ export const projects = [
       },
     ],
     videos: [],
-    githubUrl: 'https://github.com/minhalbutt16',
-    githubStatus: 'Repo upload in progress (@minhalbutt16)',
+    githubUrl: 'https://github.com/minhalbutt16/AQI-Prediction-System',
+    githubStatus: 'View Source on GitHub',
     liveUrl: '',
   },
   {
@@ -366,7 +366,7 @@ export const problemsOwned = [
   },
   {
     id: 'aqi-problem',
-    label: '04 · Urban AQI EDA',
+    label: '04 · AQI Prediction System',
     tag: 'PANDAS + NUMPY + MATPLOTLIB',
     headline: 'Turning raw pollution sensor logs into clear risk zones.',
     summary:
@@ -388,38 +388,38 @@ export const problemsOwned = [
 
 export const journeyNodes = [
   {
-    year: '2024',
-    title: 'Started BS CS&IT — University of Narowal',
-    subtitle: 'Oct 2024 – Jul 2028 · Following ICS (Gujranwala)',
+    year: '2022–24',
+    title: 'ICS (Computer Science) — BISE Gujranwala',
+    subtitle: 'June 2022 – May 2024 · Following Matric (2020–2022)',
     detail:
-      'Built strong fundamentals in Data Structures & Algorithms, Database Management Systems (DBMS), Software Design, and Python programming.',
+      'Completed Intermediate in Computer Science (ICS) under BISE Gujranwala, building early programming and mathematical foundations before university.',
     x: 10,
     y: 72,
   },
   {
-    year: '2026 · Jun',
-    title: 'Web Developer — fex technology',
-    subtitle: 'Jun 2026 – Sep 2026 · Punjab, Pakistan',
+    year: '2024 · Oct',
+    title: 'Started BS CS&IT — University of Narowal',
+    subtitle: 'October 2024 – July 2028',
     detail:
-      'Completed a 4-month Web Developer role building, debugging, and shipping practical web software modules alongside a custom real-client Office Management System.',
-    x: 38,
-    y: 36,
+      'Focused on Data Structures & Algorithms, Database Management Systems (DBMS), Software Design, and Python data science.',
+    x: 36,
+    y: 38,
   },
   {
-    year: '2026 · Dec',
-    title: 'Technova Expo 2026 & Apex Auto Imports',
-    subtitle: 'Google AI Cert · 2026 Aspire Leaders Program',
+    year: '2026 · Jun',
+    title: 'Web Developer — fex technology',
+    subtitle: 'June 2026 – September 2026 · Punjab, Pakistan',
     detail:
-      'Showcased Apex Auto Imports (3D showroom + Flask/SQLite double-entry FX accounting) at Technova Innovation Exhibition 2026.',
-    x: 66,
+      'Built backend modules and REST endpoints with Python, Flask, MySQL/SQLite, and frontend templates—alongside delivering a custom Client Office Management System.',
+    x: 64,
     y: 62,
   },
   {
     year: 'Now',
-    title: 'Shipping Applied AI/ML Systems',
-    subtitle: 'StudyMate AI Live · TriageIQ 3D · AQI EDA',
+    title: 'Technova Expo 2026 & Live AI/ML Systems',
+    subtitle: 'StudyMate AI Live · TriageIQ 3D · Apex Auto Imports',
     detail:
-      'Deploying Streamlit & FastAPI AI applications combining Scikit-Learn, Gemini Vision AI, and Claude—open to remote AI/ML & Python backend roles.',
+      'Showcased Apex Auto Imports at Technova Innovation Exhibition 2026, deployed StudyMate AI on Streamlit Cloud, and published 4 open-source repos on GitHub.',
     x: 90,
     y: 26,
   },
@@ -431,24 +431,30 @@ export const experience = [
     organization: 'fex technology',
     period: 'June 2026 – September 2026 (4 months)',
     location: 'Punjab, Pakistan',
-    description:
-      'Completed a 4-month Web Developer role building, testing, and supporting web software deliverables in Punjab, Pakistan.',
+    bullets: [
+      'Built and maintained backend web modules and REST endpoints using Python, Flask, and SQL to support core application workflows.',
+      'Designed relational database tables and queries in MySQL/SQLite for structured record storage, validation, and retrieval.',
+      'Integrated backend APIs with frontend templates and forms, debugging data-flow and validation issues prior to release.',
+      'Collaborated with team members to turn feature requirements into tested, working web deliverables across the 4-month term.',
+    ],
   },
   {
     role: 'Independent Client Software Delivery',
     organization: 'Custom Office Management System',
     period: 'Delivered Project',
     location: 'Remote / Pakistan',
-    description:
-      'Took client requirements from initial concept through database design and finished software handoff.',
+    bullets: [
+      'Elicited business requirements directly from a real client and translated workflows into a relational database and working software handoff.',
+    ],
   },
   {
     role: 'Project Exhibitor — Apex Auto Imports',
     organization: 'Technova Innovation Exhibition 2026',
     period: 'December 2026',
     location: 'Exhibition Showcase',
-    description:
-      'Showcased Apex Auto Imports (3D showroom + double-entry SQLite accounting platform) at Technova Expo 2026.',
+    bullets: [
+      'Showcased Apex Auto Imports (3D car & bike showroom + Flask/SQLite double-entry FX accounting platform) at Technova Expo 2026.',
+    ],
   },
 ];
 
@@ -460,10 +466,16 @@ export const education = [
     details: 'Core focus: Data Structures & Algorithms, Database Management Systems (DBMS), Software Design, and Applied ML.',
   },
   {
-    degree: 'Intermediate in Computer Science (ICS)',
-    institution: 'Gujranwala (College)',
-    period: 'Completed',
-    details: 'Foundational computer science and mathematics.',
+    degree: 'ICS — Computer Science',
+    institution: 'Board of Intermediate and Secondary Education (BISE), Gujranwala',
+    period: 'June 2022 – May 2024',
+    details: 'Intermediate studies in Computer Science and Mathematics.',
+  },
+  {
+    degree: 'Matriculation — Biology, General',
+    institution: 'Board of Intermediate and Secondary Education (BISE), Gujranwala',
+    period: 'March 2020 – March 2022',
+    details: 'Secondary School Certificate.',
   },
 ];
 
