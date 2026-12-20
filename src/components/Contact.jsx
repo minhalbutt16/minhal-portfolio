@@ -68,7 +68,7 @@ export default function Contact() {
             Let&apos;s Build Something Useful
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-400">
-            Reach out for Junior AI/ML Engineer roles (remote or Pakistan-based), Python/FastAPI backend builds, or custom operational systems.
+            Reach out for AI/ML Engineer roles (remote or Pakistan-based), Python/FastAPI backend builds, or custom operational systems.
           </p>
 
           <div className="mt-6 space-y-3">

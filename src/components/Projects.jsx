@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Eye, Image as ImageIcon, Video, Layers } from 'lucide-react';
+import { Eye, Image as ImageIcon, Video, Layers, ExternalLink } from 'lucide-react';
 import { projects } from '../data/portfolio';
 import ProjectModal from './ProjectModal';
 
@@ -128,12 +128,26 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-slate-800/80 pt-4 text-xs">
-                  <span className="text-slate-400">{project.role}</span>
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-sky-400 group-hover:translate-x-0.5 transition">
-                    <Eye className="h-3.5 w-3.5" />
-                    Open Details
-                  </span>
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-4 text-xs">
+                  <span className="truncate text-slate-400">{project.role}</span>
+                  <div className="flex shrink-0 items-center gap-3">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1 rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+                      >
+                        <ExternalLink className="h-3 w-3" />
+                        Live App
+                      </a>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-sky-400 group-hover:translate-x-0.5 transition">
+                      <Eye className="h-3.5 w-3.5" />
+                      Open Details
+                    </span>
+                  </div>
                 </div>
               </div>
             </motion.article>

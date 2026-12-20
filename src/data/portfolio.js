@@ -7,7 +7,7 @@
 export const profile = {
   name: 'Minhal Butt',
   initials: 'MB',
-  title: 'Junior AI/ML Engineer & Python Backend Developer',
+  title: 'AI/ML Engineer & Python Backend Developer',
   tagline:
     'I build applied AI/ML systems, FastAPI & Flask backends, and 3D/data-driven web applications ready for real users.',
   bio: `I build and ship applied AI/ML systems backed by Python APIs and clean relational data pipelines. Using FastAPI, Flask, Scikit-Learn, and Gemini Vision AI, I turn trained models and business requirements into usable software—from multimodal emergency triage (TriageIQ 3D) and double-entry financial platforms (Apex Auto Imports) to adaptive learning tools (StudyMate AI) and custom client software.`,
@@ -199,20 +199,70 @@ export const projects = [
   {
     id: 'studymate-ai',
     title: 'StudyMate AI',
-    subtitle: 'Adaptive Learning, Knowledge-Gap Detection & Exam Readiness System',
+    subtitle: 'Live Streamlit Academic Command Center, ML Predictions & AI Study Tutor',
     category: 'AI / ML',
-    tags: ['AI / ML', 'Pandas', 'EdTech'],
-    role: 'ML & Python Developer',
+    tags: ['Live App', 'Streamlit', 'Gemini & Claude AI'],
+    role: 'AI/ML & Python Developer',
     oneLiner:
-      'Personalized academic command center tracking live study sessions, predicting exam readiness, and detecting subject knowledge gaps.',
+      'Live Streamlit study platform tracking sessions, predicting exam readiness, and providing an interactive Gemini/Claude AI Study Tutor & Voice Assistant.',
     longDescription:
-      'StudyMate AI combines study tracking with adaptive ML predictions to help students identify weak subjects before exams. Features observed in the workspace include Subjects & Marks tracking, Books & Docs management, a Live Study Timer, AI Predictions (Predicted vs. Target Marks and Exam Readiness risk alerts), an AI Study Tutor, a Smart Study Planner, Reminders & PWA notifications, and Analytics & Reports.',
-    architecture: 'Study Logs & Marks → Pandas Feature Engineering → Scikit-Learn ML Predictions → Adaptive Study Planner & Tutor',
-    tech: ['Python', 'Pandas', 'Scikit-Learn', 'SQL', 'PWA', 'Data Visualization'],
+      'StudyMate AI is live on Streamlit Cloud and combines study tracking, ML exam readiness predictions, and conversational AI tutoring. Features include Subjects & Marks tracking, Books & Docs management, a Live Study Timer (Pomodoro 25/5), AI Predictions (Predicted vs. Target Marks & Exam Readiness alerts), an AI Study Tutor & Voice Assistant powered by Google Gemini / Anthropic Claude, a Smart Study Planner, Reminders & PWA notifications, and Analytics & Reports.',
+    architecture: 'Streamlit UI → Study Logs & Marks → Pandas & Scikit-Learn Predictions → Google Gemini / Claude AI Study Tutor',
+    tech: ['Python', 'Streamlit', 'Pandas', 'Scikit-Learn', 'Google Gemini AI', 'Anthropic Claude', 'PWA'],
     images: [
       {
+        src: '/assets/images/studymate-workspace.jpg',
+        caption: 'StudyMate AI Live — Workspace Onboarding & Academic Command Center (Streamlit Cloud)',
+      },
+      {
+        src: '/assets/images/studymate-tutor.jpg',
+        caption: 'StudyMate AI Live — AI Study Tutor & Voice Assistant (Google Gemini & Claude)',
+      },
+      {
         src: '/assets/images/studymate-dashboard.png',
-        caption: 'StudyMate AI — Academic Command Center with ML Exam Readiness & Predicted vs Target Marks',
+        caption: 'StudyMate AI — ML Exam Readiness & Predicted vs Target Marks Analytics',
+      },
+    ],
+    videos: [
+      {
+        src: '/assets/videos/studymate-demo.mp4',
+        title: 'StudyMate AI Live Walkthrough (2026-12-20)',
+        type: 'local',
+      },
+    ],
+    githubUrl: 'https://github.com/minhalbutt16',
+    githubStatus: 'Repo upload in progress (@minhalbutt16)',
+    liveUrl: 'https://study-mate-ai-16.streamlit.app/',
+  },
+  {
+    id: 'aqi-monitoring-analysis',
+    title: 'Urban Air Quality (AQI) Analysis',
+    subtitle: 'Exploratory Data Analysis, Statistical Profiling & Correlation Modeling',
+    category: 'AI / ML',
+    tags: ['Data Analysis', 'Pandas', 'Matplotlib'],
+    role: 'Python & Data Analysis Developer',
+    oneLiner:
+      'Automated Python EDA pipeline analyzing PM2.5, Temperature, Humidity, and AQI across Residential, Commercial, and Industrial monitoring zones.',
+    longDescription:
+      'Built an end-to-end Python and Jupyter Notebook data analysis workflow (air_quality_analysis.py & Air_Quality_Assignment.ipynb) for Urban Air Quality Monitoring. Automated dataset ingestion, missing-value auditing, high-pollution filtering (AQI > 150), group-wise location aggregation (Industrial mean AQI 175.75 vs Residential 88.00), PM2.5 distribution binning, daily trend tracking, Pearson correlation modeling (Temperature vs AQI r = 0.98; Humidity vs AQI r = -0.990), and a 4x4 correlation heatmap.',
+    architecture: 'CSV Sensor Data → Pandas Cleaning & Grouping → NumPy / Pearson Correlation → Matplotlib Visual Reports',
+    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Jupyter Notebook', 'Pearson Correlation', 'EDA'],
+    images: [
+      {
+        src: '/assets/images/aqi-heatmap.png',
+        caption: 'AQI Correlation Heatmap — Temperature, Humidity, PM2.5 & AQI Matrix',
+      },
+      {
+        src: '/assets/images/aqi-scatter.png',
+        caption: 'Temperature vs AQI Scatter Plot (Pearson r = 0.98)',
+      },
+      {
+        src: '/assets/images/aqi-bar.png',
+        caption: 'Average AQI by Monitoring Location (Industrial 175.75 vs Commercial vs Residential 88.00)',
+      },
+      {
+        src: '/assets/images/aqi-trend.png',
+        caption: 'Daily Average AQI Trend Analysis',
       },
     ],
     videos: [],
