@@ -63,11 +63,14 @@ export default function ResumeModal({ onClose }) {
           </div>
         </div>
 
-        <div className="flex-1 bg-stone-950">
+        <div className="flex flex-1 flex-col bg-stone-950">
+          <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-amber-500/10 px-4 py-2 text-xs text-amber-200 sm:hidden">
+            <span>Mobile browser? Tap New Tab or Download PDF.</span>
+          </div>
           <iframe
             src={profile.cvUrl}
             title={`${profile.name} CV Preview`}
-            className="h-full w-full border-0"
+            className="h-full w-full flex-1 border-0"
           />
         </div>
       </motion.div>

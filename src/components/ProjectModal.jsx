@@ -38,9 +38,9 @@ export default function ProjectModal({ project, onClose }) {
           exit={{ opacity: 0, scale: 0.96 }}
           transition={{ duration: 0.2 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/15 bg-studiocard shadow-2xl"
+          className="dark-scroll relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/15 bg-studiocard shadow-2xl"
         >
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-studiocard/95 px-6 py-4 backdrop-blur">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-white/10 bg-studiocard/95 px-4 py-3.5 backdrop-blur sm:px-6 sm:py-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-wider text-amber-400">
                 {project.category}
@@ -60,7 +60,7 @@ export default function ProjectModal({ project, onClose }) {
             </button>
           </div>
 
-          <div className="space-y-6 p-6">
+          <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
             {images.length > 0 && (
               <div className="space-y-3">
                 <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">

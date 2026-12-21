@@ -111,7 +111,7 @@ export default function Projects() {
                 </div>
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
                 <h3 className="text-xl font-bold text-white transition group-hover:text-amber-300">
                   {project.title}
                 </h3>
@@ -129,9 +129,9 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs">
-                  <span className="truncate text-stone-400">{project.role}</span>
-                  <div className="flex shrink-0 items-center gap-2.5">
+                <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-4 text-xs sm:flex-row sm:items-center">
+                  <span className="min-w-0 truncate text-stone-400">{project.role}</span>
+                  <div className="flex flex-wrap items-center gap-2.5">
                     {project.githubUrl && (
                       <a
                         href={project.githubUrl}

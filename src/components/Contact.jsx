@@ -71,7 +71,7 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Left Column: Editorial "Let's talk." + Quick Links + Form */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
                 About &amp; Contact
@@ -177,20 +177,20 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Polaroid + LinkedIn Sticky Note + 3D Flippable Calling Card */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="studio-panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
+            <div className="studio-panel relative overflow-hidden rounded-3xl p-4 sm:p-8">
               <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-amber-500/15 blur-3xl" />
 
               {/* Polaroid + Sticky Note Row */}
-              <div className="flex flex-wrap items-center justify-center gap-6 sm:justify-between">
+              <div className="flex flex-wrap items-center justify-center gap-5 sm:justify-between">
                 {/* Polaroid Photo Card */}
-                <div className="w-44 -rotate-3 rounded-lg bg-[#f5f0e6] p-2.5 pb-4 text-stone-900 shadow-2xl transition hover:rotate-0">
+                <div className="w-36 -rotate-3 rounded-lg bg-[#f5f0e6] p-2 pb-3 text-stone-900 shadow-2xl transition hover:rotate-0 sm:w-44 sm:p-2.5 sm:pb-4">
                   <img
                     src={profile.photo}
                     alt={profile.name}
-                    className="h-44 w-full rounded object-cover object-top"
+                    className="h-36 w-full rounded object-cover object-top sm:h-44"
                   />
-                  <p className="mt-2 text-center font-hand text-lg font-bold text-stone-800">
+                  <p className="mt-2 text-center font-hand text-base font-bold text-stone-800 sm:text-lg">
                     {profile.name} · PK
                   </p>
                 </div>
@@ -201,7 +201,7 @@ export default function Contact() {
                     href={linkedin.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-44 rotate-3 rounded-md bg-amber-300 p-4 text-stone-900 shadow-xl transition hover:rotate-0 hover:scale-105"
+                    className="w-36 rotate-3 rounded-md bg-amber-300 p-3 text-stone-900 shadow-xl transition hover:rotate-0 hover:scale-105 sm:w-44 sm:p-4"
                   >
                     <div className="flex items-center justify-between">
                       <span className="rounded bg-[#0a66c2] px-1.5 py-0.5 text-xs font-extrabold text-white">
@@ -238,32 +238,32 @@ export default function Contact() {
                   className="perspective-1500 cursor-pointer"
                 >
                   <div
-                    className={`preserve-3d relative h-64 w-full transition-transform duration-700 ${
+                    className={`preserve-3d relative min-h-[15.5rem] w-full transition-transform duration-700 sm:h-64 ${
                       cardFlipped ? 'rotate-y-180' : ''
                     }`}
                   >
                     {/* Front of Card */}
-                    <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-amber-300/30 bg-gradient-to-br from-[#0f172a] via-[#101c33] to-[#090d16] p-6 text-center shadow-2xl">
-                      <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-amber-300/70">
+                    <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-2xl border border-amber-300/30 bg-gradient-to-br from-[#0f172a] via-[#101c33] to-[#090d16] p-4 text-center shadow-2xl sm:p-6">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-amber-300/70 sm:tracking-[0.28em]">
                         Narowal · Remote
                       </span>
                       <div>
-                        <p className="font-hand text-3xl text-amber-200/90">{profile.name}</p>
-                        <h3 className="mt-1 font-serif text-3xl text-white sm:text-4xl">
+                        <p className="font-hand text-2xl text-amber-200/90 sm:text-3xl">{profile.name}</p>
+                        <h3 className="mt-1 font-serif text-2xl text-white sm:text-4xl">
                           {profile.name}
                         </h3>
-                        <p className="mt-1 font-mono text-xs text-amber-300">
+                        <p className="mt-1 font-mono text-[11px] text-amber-300 sm:text-xs">
                           {profile.title}
                         </p>
                       </div>
-                      <p className="font-mono text-[10px] tracking-widest text-stone-400">
+                      <p className="font-mono text-[9px] tracking-wider text-stone-400 sm:text-[10px] sm:tracking-widest">
                         PYTHON · FASTAPI · SCIKIT-LEARN · GEMINI AI · SQL
                       </p>
                     </div>
 
                     {/* Back of Card */}
-                    <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border border-amber-300/40 bg-gradient-to-br from-[#161e2e] to-[#0a0f18] p-6 text-left shadow-2xl">
-                      <div className="flex items-center justify-between">
+                    <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-2xl border border-amber-300/40 bg-gradient-to-br from-[#161e2e] to-[#0a0f18] p-4 text-left shadow-2xl sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-mono text-xs uppercase tracking-widest text-amber-300">
                           Direct Contact
                         </span>
@@ -272,7 +272,7 @@ export default function Contact() {
                         </span>
                       </div>
 
-                      <div className="space-y-2 font-mono text-xs text-stone-200">
+                      <div className="space-y-1.5 break-all font-mono text-[11px] text-stone-200 sm:space-y-2 sm:text-xs">
                         <p>Email: {profile.email}</p>
                         <p>Phone: {profile.phone}</p>
                         {github && <p>GitHub: github.com/minhalbutt16</p>}

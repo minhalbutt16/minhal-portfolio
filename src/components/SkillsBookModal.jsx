@@ -20,7 +20,7 @@ export default function SkillsBookModal({ onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -59,7 +59,7 @@ export default function SkillsBookModal({ onClose }) {
               animate={{ rotateY: 0, opacity: 1 }}
               transition={{ duration: 0.45 }}
               onClick={() => setPage(1)}
-              className="mx-auto flex h-[430px] w-full max-w-[340px] cursor-pointer flex-col justify-between rounded-r-2xl rounded-l-md border-l-[14px] border-l-[#3d0d18] border border-amber-200/20 bg-gradient-to-br from-[#7b1e34] via-[#5d1526] to-[#3f0c18] p-8 text-center shadow-[0_25px_60px_rgba(0,0,0,0.75)] transition hover:scale-[1.02]"
+              className="mx-auto flex h-[360px] w-full max-w-[320px] cursor-pointer flex-col justify-between rounded-r-2xl rounded-l-md border-l-[12px] border-l-[#3d0d18] border border-amber-200/20 bg-gradient-to-br from-[#7b1e34] via-[#5d1526] to-[#3f0c18] p-6 text-center shadow-[0_25px_60px_rgba(0,0,0,0.75)] transition hover:scale-[1.02] sm:h-[430px] sm:max-w-[340px] sm:p-8"
             >
               <div className="border-b border-amber-200/20 pb-3 font-mono text-[10px] uppercase tracking-[0.25em] text-amber-200/75">
                 {profile.title}
@@ -89,7 +89,7 @@ export default function SkillsBookModal({ onClose }) {
               initial={{ rotateY: 16, opacity: 0.6 }}
               animate={{ rotateY: 0, opacity: 1 }}
               transition={{ duration: 0.35 }}
-              className="grid min-h-[430px] overflow-hidden rounded-xl border-4 border-[#5d1526] bg-[#f7f2e7] text-stone-900 shadow-[0_25px_65px_rgba(0,0,0,0.75)] sm:grid-cols-2"
+              className="grid max-h-[68vh] min-h-[360px] overflow-y-auto rounded-xl border-4 border-[#5d1526] bg-[#f7f2e7] text-stone-900 shadow-[0_25px_65px_rgba(0,0,0,0.75)] sm:min-h-[430px] sm:grid-cols-2"
             >
               {/* Left Page */}
               <div className="border-b border-stone-300/80 p-6 sm:border-b-0 sm:border-r sm:p-7">

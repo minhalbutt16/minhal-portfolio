@@ -21,9 +21,30 @@ export default function Timeline() {
           </span>
         </h2>
 
-        <div className="mt-8 studio-panel overflow-hidden rounded-3xl p-6 sm:p-8">
-          {/* Interactive Wave Curve */}
-          <div className="relative h-56 w-full select-none">
+        <div className="mt-8 studio-panel overflow-hidden rounded-3xl p-4 sm:p-8">
+          {/* Mobile Milestone Selector */}
+          <div className="mb-4 grid grid-cols-2 gap-2 sm:hidden">
+            {journeyNodes.map((node, idx) => {
+              const isSelected = idx === selectedIdx;
+              return (
+                <button
+                  key={node.year}
+                  type="button"
+                  onClick={() => setSelectedIdx(idx)}
+                  className={`rounded-xl border px-3 py-2 text-left font-mono text-xs transition ${
+                    isSelected
+                      ? 'border-amber-400 bg-amber-500 font-bold text-stone-950'
+                      : 'border-white/10 bg-black/35 text-stone-300'
+                  }`}
+                >
+                  {node.year}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Interactive Wave Curve (Tablet & Desktop) */}
+          <div className="relative hidden h-56 w-full select-none sm:block">
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -93,7 +114,7 @@ export default function Timeline() {
 
       {/* Detailed Experience, Education & Certificates Grid */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="studio-panel rounded-2xl p-6">
+        <div className="studio-panel min-w-0 rounded-2xl p-5 sm:p-6">
           <div className="mb-5 flex items-center gap-2.5">
             <Briefcase className="h-5 w-5 text-amber-400" />
             <h3 className="text-lg font-bold text-white">Experience &amp; Exhibitions</h3>
@@ -126,8 +147,8 @@ export default function Timeline() {
           </div>
         </div>
 
-        <div className="space-y-6">
-          <div className="studio-panel rounded-2xl p-6">
+        <div className="min-w-0 space-y-6">
+          <div className="studio-panel min-w-0 rounded-2xl p-5 sm:p-6">
             <div className="mb-4 flex items-center gap-2.5">
               <GraduationCap className="h-5 w-5 text-emerald-400" />
               <h3 className="text-lg font-bold text-white">Education</h3>
@@ -146,7 +167,7 @@ export default function Timeline() {
             </div>
           </div>
 
-          <div className="studio-panel rounded-2xl p-6">
+          <div className="studio-panel min-w-0 rounded-2xl p-5 sm:p-6">
             <div className="mb-4 flex items-center gap-2.5">
               <Award className="h-5 w-5 text-amber-400" />
               <h3 className="text-lg font-bold text-white">Certificates &amp; Programs</h3>

@@ -14,7 +14,7 @@ export default function About({ onOpenSkillsBook }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5 }}
-            className="studio-panel rounded-2xl p-6 sm:p-8 lg:col-span-5"
+            className="studio-panel min-w-0 rounded-2xl p-5 sm:p-8 lg:col-span-5"
           >
             <div className="flex items-center gap-4">
               {profile.photo ? (
@@ -59,7 +59,7 @@ export default function About({ onOpenSkillsBook }) {
           </motion.div>
 
           {/* Services */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="mb-6">
               <p className="font-mono text-xs uppercase tracking-widest text-amber-400">
                 Services for Clients &amp; Engineering Teams

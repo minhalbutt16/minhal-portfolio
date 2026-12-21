@@ -14,20 +14,20 @@ export default function Navbar({ onOpenSkillsBook, onOpenResume }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-studio/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <div className="flex items-center gap-3">
-          <a href="#hero" className="font-hand text-2xl font-bold tracking-wide text-stone-100 hover:text-amber-300 transition">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="flex shrink-0 items-center gap-2.5">
+          <a href="#hero" className="font-hand text-xl font-bold tracking-wide text-stone-100 transition hover:text-amber-300 sm:text-2xl">
             {profile.name}
           </a>
           <a
             href="#contact"
-            className="rounded-full bg-amber-500 px-3 py-0.5 text-xs font-bold text-stone-950 shadow-sm shadow-amber-500/30 transition hover:bg-amber-400"
+            className="rounded-full bg-amber-500 px-2.5 py-0.5 text-[11px] font-bold text-stone-950 shadow-sm shadow-amber-500/30 transition hover:bg-amber-400 sm:px-3 sm:text-xs"
           >
             Hire
           </a>
         </div>
 
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary Navigation">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Primary Navigation">
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -60,7 +60,7 @@ export default function Navbar({ onOpenSkillsBook, onOpenResume }) {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="rounded-lg border border-white/10 p-2 text-stone-300 md:hidden"
+          className="rounded-lg border border-white/10 p-2 text-stone-300 lg:hidden"
           aria-label="Toggle Menu"
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -68,7 +68,7 @@ export default function Navbar({ onOpenSkillsBook, onOpenResume }) {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-studio/95 px-4 py-4 md:hidden">
+        <div className="border-t border-white/10 bg-studio/95 px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-3">
             {navItems.map((item) => (
               <a

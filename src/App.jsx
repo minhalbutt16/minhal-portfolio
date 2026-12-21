@@ -15,7 +15,7 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-studio text-stone-100">
+    <div className="min-h-screen w-full overflow-x-clip bg-studio text-stone-100">
       <Navbar
         onOpenSkillsBook={() => setSkillsBookOpen(true)}
         onOpenResume={() => setResumeOpen(true)}

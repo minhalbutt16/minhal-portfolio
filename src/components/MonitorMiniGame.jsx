@@ -61,15 +61,25 @@ export default function MonitorMiniGame({ onExit }) {
       if (e.key === 'ArrowRight' || e.key === 'd') rightPressed = false;
       if (e.key === 'ArrowLeft' || e.key === 'a') leftPressed = false;
     };
-    const onPointerMove = (e) => {
+    const updatePaddleFromClientX = (clientX) => {
       const rect = canvas.getBoundingClientRect();
-      const relX = ((e.clientX - rect.left) / rect.width) * W;
+      if (!rect.width) return;
+      const relX = ((clientX - rect.left) / rect.width) * W;
       paddleX = Math.max(0, Math.min(W - paddleW, relX - paddleW / 2));
+    };
+    const onPointerMove = (e) => updatePaddleFromClientX(e.clientX);
+    const onTouchMove = (e) => {
+      if (e.touches && e.touches[0]) {
+        e.preventDefault();
+        updatePaddleFromClientX(e.touches[0].clientX);
+      }
     };
 
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     canvas.addEventListener('mousemove', onPointerMove);
+    canvas.addEventListener('touchstart', onTouchMove, { passive: false });
+    canvas.addEventListener('touchmove', onTouchMove, { passive: false });
 
     const draw = () => {
       ctx.fillStyle = '#0c111d';
@@ -151,6 +161,8 @@ export default function MonitorMiniGame({ onExit }) {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       canvas.removeEventListener('mousemove', onPointerMove);
+      canvas.removeEventListener('touchstart', onTouchMove);
+      canvas.removeEventListener('touchmove', onTouchMove);
     };
   }, [runId]);
 
@@ -186,7 +198,7 @@ export default function MonitorMiniGame({ onExit }) {
       </div>
 
       <div className="relative flex-1 overflow-hidden rounded-lg border border-white/10">
-        <canvas ref={canvasRef} width={410} height={210} className="h-full w-full block cursor-crosshair" />
+        <canvas ref={canvasRef} width={410} height={210} className="block h-full w-full touch-none cursor-crosshair" />
         {(gameOver || won) && (
           <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/75 text-center">
             <p className="font-serif text-2xl text-amber-300">
@@ -205,7 +217,7 @@ export default function MonitorMiniGame({ onExit }) {
       </div>
 
       <p className="mt-1 text-center font-mono text-[10px] text-stone-400">
-        Move mouse or use &larr; / &rarr; keys to bounce
+        Drag, move mouse, or use &larr; / &rarr; keys
       </p>
     </div>
   );

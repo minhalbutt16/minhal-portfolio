@@ -55,10 +55,10 @@ export default function ProblemsOwned() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25 }}
-            className="studio-panel grid gap-8 rounded-3xl p-6 sm:p-8 lg:grid-cols-12"
+            className="studio-panel grid gap-6 rounded-3xl p-4 sm:gap-8 sm:p-8 lg:grid-cols-12"
           >
             {/* Left Side: Headline, Verified Metrics, Stack */}
-            <div className="flex flex-col justify-between lg:col-span-6">
+            <div className="flex min-w-0 flex-col justify-between lg:col-span-6">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
                   {current.tag}
@@ -113,7 +113,7 @@ export default function ProblemsOwned() {
 
             {/* Right Side: System Flow Steps */}
             {showDetails && (
-              <div className="space-y-3 lg:col-span-6">
+              <div className="min-w-0 space-y-3 lg:col-span-6">
                 {current.steps.map((step, i) => (
                   <div
                     key={step.title}
